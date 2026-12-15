@@ -10,3 +10,13 @@ from .fit2fitoi import fit2fitoi
 from .fit2fitoidiffsum import fit2fitoidiffsum
 from .fit2fitdi import fit2fitdi
 from .fit2fitdidiffsum import fit2fitdidiffsum
+from .compute_dirvecconstrainedori import compute_dirvecconstrainedori
+from .compute_dirvecdotorivec import compute_dirvecdotorivec
+from .compute_halfwidth import compute_halfwidth
+from .compute_orientationvector import compute_orientationvector
+from .fit2fitdibr import fit2fitdibr
+from .fit2fitdibr_orig import fit2fitdibr_orig
+from .fit2fitdr_angle import fit2fitdr_angle
+from .fit2null import fit2null
+from .fit2orth import fit2orth
+from .fit2pref import fit2pref

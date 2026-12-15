@@ -7,3 +7,8 @@ from .fouriercoeffs_tf_spikes import fouriercoeffs_tf_spikes
 from .group_enumeration import group_enumeration
 from .interval_add import interval_add
 from .rescale import rescale
+from .angdiff import angdiff
+from .angdiffwrapsign import angdiffwrapsign
+from .bandwidth import bandwidth
+from .deg2rad import deg2rad
+from .rad2deg import rad2deg
