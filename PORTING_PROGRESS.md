@@ -83,10 +83,8 @@ This file tracks the routines ported so far.
 - `vlt.neuro.vision.oridir.index.fit2pref`: `vlt.neuro.vision.oridir.index.fit2pref`
 
 Ported earlier (not listed in this file until now): `oridir_fitindexes`, `oridir_vectorindexes`, `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_directionsignificancedotproduct`, `compute_orientationindex`, `compute_tuningwidth`, `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum`.
-Known differences from MATLAB in those earlier ports (found by reading, not yet resolved):
-- `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum`: Python uses the angle of the peak as the preferred angle. MATLAB uses the 1-based index of the peak as if it were an angle, so on a 0..359 fit it reads responses 1 degree away from where Python does.
-- `compute_tuningwidth`: MATLAB's two search windows are shifted by one sample relative to Python's.
-- `compute_directionsignificancedotproduct`: NaN values are now dropped with `vlt.data.dropnan` before the t-test, as MATLAB `ttest` does.
+`fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum` and `compute_tuningwidth` were since changed to match MATLAB exactly. `compute_directionsignificancedotproduct` drops NaN values with `vlt.data.dropnan` before its t-test, as MATLAB `ttest` does.
+Known difference from MATLAB that remains (found by reading, not yet resolved):
 - `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_orientationindex`: `np.round` rounds exact halves to even, MATLAB `round` rounds them away from zero.
 
 ### vlt.neuro.vision.oridir.plot
