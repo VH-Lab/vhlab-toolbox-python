@@ -52,3 +52,54 @@ This file tracks the routines ported so far.
 ### vlt.math
 - `vlt.math.fouriercoeffs`: `vlt.math.fouriercoeffs`
 - `vlt.math.fouriercoeffs_2d`: `vlt.math.fouriercoeffs_2d`
+- `vlt.math.angdiff`: `vlt.math.angdiff`
+- `vlt.math.angdiffwrapsign`: `vlt.math.angdiffwrapsign`
+- `vlt.math.bandwidth`: `vlt.math.bandwidth`
+- `vlt.math.deg2rad`: `vlt.math.deg2rad`
+- `vlt.math.rad2deg`: `vlt.math.rad2deg`
+
+### vlt.fit
+- `vlt.fit.naka_rushton_func`: `vlt.fit.naka_rushton_func`
+
+### vlt.neuro.vision.oridir
+- `vlt.neuro.vision.oridir.dirspace2orispace`: `vlt.neuro.vision.oridir.dirspace2orispace`
+- `vlt.neuro.vision.oridir.doublegaussianfunc`: `vlt.neuro.vision.oridir.doublegaussianfunc`
+- `vlt.neuro.vision.oridir.dsi2dirparams`: `vlt.neuro.vision.oridir.dsi2dirparams` (as in the MATLAB code, sigma is 40 and extra arguments are ignored)
+- `vlt.neuro.vision.oridir.osi2oriparams`: `vlt.neuro.vision.oridir.osi2oriparams`
+- `vlt.neuro.vision.oridir.osi2oriparams2`: `vlt.neuro.vision.oridir.osi2oriparams2`
+- `vlt.neuro.vision.oridir.rotated_oripref_stats`: `vlt.neuro.vision.oridir.rotated_oripref_stats` (the CircStat functions `circ_mean` and `circ_std` it calls are third-party, not vlt; their formulas are private helpers in the module)
+- `vlt.neuro.vision.oridir.rotatedircurve`: `vlt.neuro.vision.oridir.rotatedircurve`
+
+### vlt.neuro.vision.oridir.index
+- `vlt.neuro.vision.oridir.index.compute_dirvecconstrainedori`: `vlt.neuro.vision.oridir.index.compute_dirvecconstrainedori`
+- `vlt.neuro.vision.oridir.index.compute_dirvecdotorivec`: `vlt.neuro.vision.oridir.index.compute_dirvecdotorivec`
+- `vlt.neuro.vision.oridir.index.compute_halfwidth`: `vlt.neuro.vision.oridir.index.compute_halfwidth`
+- `vlt.neuro.vision.oridir.index.compute_orientationvector`: `vlt.neuro.vision.oridir.index.compute_orientationvector`
+- `vlt.neuro.vision.oridir.index.fit2fitdibr`: `vlt.neuro.vision.oridir.index.fit2fitdibr`
+- `vlt.neuro.vision.oridir.index.fit2fitdibr_orig`: `vlt.neuro.vision.oridir.index.fit2fitdibr_orig`
+- `vlt.neuro.vision.oridir.index.fit2fitdr_angle`: `vlt.neuro.vision.oridir.index.fit2fitdr_angle`
+- `vlt.neuro.vision.oridir.index.fit2null`: `vlt.neuro.vision.oridir.index.fit2null` (keeps the MATLAB behavior of using the 1-based index of the peak as the preferred angle; see the docstring)
+- `vlt.neuro.vision.oridir.index.fit2orth`: `vlt.neuro.vision.oridir.index.fit2orth` (same note)
+- `vlt.neuro.vision.oridir.index.fit2pref`: `vlt.neuro.vision.oridir.index.fit2pref`
+
+Ported earlier (not listed in this file until now): `oridir_fitindexes`, `oridir_vectorindexes`, `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_directionsignificancedotproduct`, `compute_orientationindex`, `compute_tuningwidth`, `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum`.
+Known differences from MATLAB in those earlier ports (found by reading, not yet resolved):
+- `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum`: Python uses the angle of the peak as the preferred angle. MATLAB uses the 1-based index of the peak as if it were an angle, so on a 0..359 fit it reads responses 1 degree away from where Python does.
+- `compute_tuningwidth`: MATLAB's two search windows are shifted by one sample relative to Python's.
+- `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_orientationindex`: `np.round` rounds exact halves to even, MATLAB `round` rounds them away from zero.
+- `compute_directionsignificancedotproduct`: MATLAB `ttest` ignores NaN trials, `scipy.stats.ttest_1samp` does not.
+
+### vlt.neuro.vision.oridir.plot
+- `vlt.neuro.vision.oridir.plot.polarplot_dir`: `vlt.neuro.vision.oridir.plot.polarplot_dir` (drawn with matplotlib; MATLAB uses the third-party MMPOLAR)
+- `vlt.neuro.vision.oridir.plot.polarplot_ori`: `vlt.neuro.vision.oridir.plot.polarplot_ori` (same note)
+
+### vlt.neuro.vision.contrast
+- `vlt.neuro.vision.contrast.naka_rushton_fit`: `vlt.neuro.vision.contrast.naka_rushton_fit` (MATLAB's `nargout` is the keyword `nargout`; fit by `scipy.optimize.least_squares` instead of the Curve Fitting Toolbox)
+
+### vlt.neuro.vision.contrast.indexes
+- `vlt.neuro.vision.contrast.indexes.c50interpolated`: `vlt.neuro.vision.contrast.indexes.c50interpolated`
+- `vlt.neuro.vision.contrast.indexes.contrastfit2c50`: `vlt.neuro.vision.contrast.indexes.contrastfit2c50`
+- `vlt.neuro.vision.contrast.indexes.contrastfit2relativemaximumgain`: `vlt.neuro.vision.contrast.indexes.contrastfit2relativemaximumgain` (second output is a 0-based index, one less than MATLAB's)
+- `vlt.neuro.vision.contrast.indexes.contrastfit2saturationindex`: `vlt.neuro.vision.contrast.indexes.contrastfit2saturationindex`
+- `vlt.neuro.vision.contrast.indexes.contrastfit2sensitivity`: `vlt.neuro.vision.contrast.indexes.contrastfit2sensitivity`
+- `vlt.neuro.vision.contrast.indexes.fitindexes`: `vlt.neuro.vision.contrast.indexes.fitindexes`
