@@ -1,4 +1,5 @@
 import numpy as np
+from vlt.neuro.vision.oridir.index._matlab_round import _matlab_round
 
 def compute_orientationindex(angles, rates):
     """
@@ -56,4 +57,4 @@ def compute_orientationindex(angles, rates):
     # di = round(100*di)/100;
     # oi = round(100*oi)/100;
 
-    return np.round(100 * oi) / 100
+    return _matlab_round(100 * oi) / 100
