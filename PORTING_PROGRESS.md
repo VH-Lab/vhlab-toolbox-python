@@ -84,8 +84,7 @@ This file tracks the routines ported so far.
 
 Ported earlier (not listed in this file until now): `oridir_fitindexes`, `oridir_vectorindexes`, `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_directionsignificancedotproduct`, `compute_orientationindex`, `compute_tuningwidth`, `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum`.
 `fit2fitdi`, `fit2fitdidiffsum`, `fit2fitoi`, `fit2fitoidiffsum` and `compute_tuningwidth` were since changed to match MATLAB exactly. `compute_directionsignificancedotproduct` drops NaN values with `vlt.data.dropnan` before its t-test, as MATLAB `ttest` does.
-Known difference from MATLAB that remains (found by reading, not yet resolved):
-- `compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex`, `compute_orientationindex`: `np.round` rounds exact halves to even, MATLAB `round` rounds them away from zero.
+`compute_circularvariance`, `compute_dircircularvariance`, `compute_directionindex` and `compute_orientationindex` round exact halves away from zero, as MATLAB `round` does.
 
 ### vlt.neuro.vision.oridir.plot
 - `vlt.neuro.vision.oridir.plot.polarplot_dir`: `vlt.neuro.vision.oridir.plot.polarplot_dir` (drawn with matplotlib; MATLAB uses the third-party MMPOLAR)

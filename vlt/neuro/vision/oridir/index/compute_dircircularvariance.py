@@ -1,4 +1,5 @@
 import numpy as np
+from vlt.neuro.vision.oridir.index._matlab_round import _matlab_round
 
 def compute_dircircularvariance(angles, rates):
     """
@@ -22,6 +23,6 @@ def compute_dircircularvariance(angles, rates):
     r = np.dot(rates, np.exp(1j * angles_rad)) / np.sum(np.abs(rates))
 
     cv = 1 - np.abs(r)
-    cv = np.round(100 * cv) / 100
+    cv = _matlab_round(100 * cv) / 100
 
     return cv
