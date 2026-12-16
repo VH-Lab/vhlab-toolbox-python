@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.stats import ttest_1samp
+from vlt.data.dropnan import dropnan
 
 def compute_directionsignificancedotproduct(angles, rates):
     """
@@ -19,6 +20,11 @@ def compute_directionsignificancedotproduct(angles, rates):
              should contain responses from a different trial.
     Output:  P the probability that the "true" direction tuning vector is
              non-zero.
+
+    NaN handling follows MATLAB: NaN dot products are dropped before the
+    t-test (MATLAB's TTEST ignores them; vlt.data.dropnan does it here). Note
+    that the mean response across trials is taken without skipping NaN, in
+    MATLAB and here, so a NaN anywhere in RATES makes P NaN.
     """
 
     angles = np.array(angles).flatten()
@@ -61,7 +67,16 @@ def compute_directionsignificancedotproduct(angles, rates):
 
     # now compute p value
     # [h,p] = ttest(dot_prods);
-    # One-sample t-test against 0.
+    # One-sample t-test against 0. MATLAB's ttest leaves NaN values out;
+    # scipy's does not, so they are dropped here first (a trial with a NaN
+    # response has a NaN dot product). In practice avg_rates above is NaN
+    # whenever RATES holds a NaN, so every dot product is NaN and P is NaN,
+    # exactly as in MATLAB.
+
+    dot_prods = dropnan(dot_prods)
+
+    if dot_prods.size < 2:
+        return np.nan  # as MATLAB ttest does with fewer than 2 values
 
     t_stat, p_val = ttest_1samp(dot_prods, 0)
 
