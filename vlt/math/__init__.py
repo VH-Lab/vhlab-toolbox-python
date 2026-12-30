@@ -12,3 +12,6 @@ from .angdiffwrapsign import angdiffwrapsign
 from .bandwidth import bandwidth
 from .deg2rad import deg2rad
 from .rad2deg import rad2deg
+from .vector2mesh import vector2mesh
+from .cas import cas
+from .stepfunc import stepfunc

@@ -48,6 +48,7 @@ This file tracks the routines ported so far.
 
 ### vlt.image
 - `vlt.image.prevailing_orientation`: `vlt.image.prevailing_orientation`
+- `vlt.image.stack2tile`: `vlt.image.stack2tile` (the coordinates are 0-based)
 
 ### vlt.math
 - `vlt.math.fouriercoeffs`: `vlt.math.fouriercoeffs`
@@ -57,6 +58,15 @@ This file tracks the routines ported so far.
 - `vlt.math.bandwidth`: `vlt.math.bandwidth`
 - `vlt.math.deg2rad`: `vlt.math.deg2rad`
 - `vlt.math.rad2deg`: `vlt.math.rad2deg`
+- `vlt.math.vector2mesh`: `vlt.math.vector2mesh` (the index output is 0-based)
+- `vlt.math.cas`: `vlt.math.cas`
+- `vlt.math.stepfunc`: `vlt.math.stepfunc` (the index output is 0-based)
+
+### vlt.stats
+- `vlt.stats.pseudorandomorder`: `vlt.stats.pseudorandomorder` (the random generator is an argument; MATLAB uses its global one)
+
+### vlt.neuro.reverse_correlation.hartley
+- `vlt.neuro.reverse_correlation.hartley.hartley_image`: `vlt.neuro.reverse_correlation.hartley.hartley_image`
 
 ### vlt.fit
 - `vlt.fit.naka_rushton_func`: `vlt.fit.naka_rushton_func`
@@ -90,6 +100,9 @@ Ported earlier (not listed in this file until now): `oridir_fitindexes`, `oridir
 ### vlt.neuro.vision.oridir.plot
 - `vlt.neuro.vision.oridir.plot.polarplot_dir`: `vlt.neuro.vision.oridir.plot.polarplot_dir` (drawn with matplotlib; MATLAB uses the third-party MMPOLAR)
 - `vlt.neuro.vision.oridir.plot.polarplot_ori`: `vlt.neuro.vision.oridir.plot.polarplot_ori` (same note)
+
+### vlt.neuro.vision.speed
+- `vlt.neuro.vision.speed.tuningfunc`: `vlt.neuro.vision.speed.tuningfunc`
 
 ### vlt.neuro.vision.contrast
 - `vlt.neuro.vision.contrast.naka_rushton_fit`: `vlt.neuro.vision.contrast.naka_rushton_fit` (MATLAB's `nargout` is the keyword `nargout`; fit by `scipy.optimize.least_squares` instead of the Curve Fitting Toolbox)
