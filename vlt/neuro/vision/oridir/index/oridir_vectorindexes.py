@@ -27,7 +27,7 @@ def oridir_vectorindexes(respstruct):
 
     Returns a dictionary VI with fields:
     ot_HotellingT2_p                |   Hotelling's T^2 test of orientation vector data
-    ot_pref                         |   Angle preference in orientation space
+    ot_pref                         |   Angle preference in orientation space (degrees, in [0, 180))
     ot_circularvariance             |   Magnitude of response in orientation space
     ot_index                        |   Orientation index ( (pref-orth)/pref) )
     tuning_width                    |   Vector tuning width
@@ -99,7 +99,8 @@ def oridir_vectorindexes(respstruct):
             X = np.column_stack((np.real(vecresp_ot), np.imag(vecresp_ot)))
             h2, vi['ot_HotellingT2_p'] = hotellingt2test(X, [0, 0])
 
-            vi['ot_pref'] = (180 / np.pi * np.angle(np.mean(vecresp_ot))) % 180
+            # the vector is in doubled-angle space, so halve its angle to get back to degrees of orientation
+            vi['ot_pref'] = (180 / np.pi * np.angle(np.mean(vecresp_ot)) / 2) % 180
 
             if hasdirection:
                 # Direction space
